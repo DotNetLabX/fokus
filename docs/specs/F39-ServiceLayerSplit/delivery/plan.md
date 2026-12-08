@@ -14,7 +14,7 @@
 
 ## Context
 
-The API project holds 18 `*Service` classes, 9,397 lines (plan-time `wc -l`): 15 in `Features/Analytics/`, plus `Features/Sync/SprintIssueSyncService.cs` (184), `Features/Xray/XrayIssueSyncService.cs` (337) and `Features/Settings/WorkflowDetectionService.cs` (194). The owner wants them split, as in his knowledge-gateway StoreAssistant service, into pure Domain logic and Application-layer orchestration, shrinking the large services and endpoints (owner, 2026-10-14).
+The API project holds 18 `*Service` classes, 9,397 lines (plan-time `wc -l`): 15 in `Features/Analytics/`, plus `Features/Sync/SprintIssueSyncService.cs` (184), `Features/Xray/XrayIssueSyncService.cs` (337) and `Features/Settings/WorkflowDetectionService.cs` (194). The owner wants them split, as in another of his .NET services, into pure Domain logic and Application-layer orchestration, shrinking the large services and endpoints (owner, 2026-10-14).
 
 - **What the code is today** (plan-time read, confirmed by both round-1 readers):
   - **16 classes are calculations already:** no constructor dependencies, no async. Two of them read the clock: `DeveloperDetailService.cs:211,329` and `DeveloperProgressService.cs:69,93` call `DateTime.UtcNow` (UTC dates).
@@ -43,7 +43,7 @@ The API project holds 18 `*Service` classes, 9,397 lines (plan-time `wc -l`): 15
   - **Tests:** 41 facts in 5 files: `DeveloperProgress` 19, `TransitionAttributionChecker` 8, `ScopeChange` 6, `SprintSummary` 5, `DeveloperThroughput` 3.
     - The project references `Fokus.API` only.
     - `Fokus.Tests/GlobalUsings.cs:4` holds `global using Fokus.API.Features.Analytics`.
-- **The reference shape (knowledge-gateway StoreAssistant, read 2026-10-14):**
+- **The reference shape (another of the owner's .NET services, read 2026-10-14):**
   - FastEndpoints with no mediator; "With FastEndpoints the coordination stays in the endpoint" (ADR-F192b).
   - `Application/` holds injected capability classes, one folder per capability.
   - `Domain/` holds pure rules: no database, logger or options.
@@ -275,7 +275,7 @@ Follow create-feature (local copy, hand-written mappings).
 
 ### Step 9 — Loading moves out of the fat endpoints
 
-Follow service-registration (local copy) for registrations; the shape is the knowledge-gateway one (§ Context).
+Follow service-registration (local copy) for registrations; the shape is that other service's (§ Context).
 - **Endpoints:** for `GetQaWorkload`, `GetDeveloperQuality`, `GetQaTrends`, `GetQaMetrics`, `GetSprintSummary` and `GetDeveloperDetail`, the multi-repository loading and window selection move into one `Fokus.Application/Analytics/{Area}/` class per endpoint, with the Domain area names (`Sprints/`, `Developers/`, `Qa/` — D14; a `…Analytics.Sprint` namespace hides the aggregate here too). Each is named for what it loads (for example `QaWorkloadInputs`), never `…Service`.
 - **The endpoint keeps** reading the request, calling the loader and the calculator, and the call to its mapping extension.
 - **`GetDeveloperDetail`'s inline activity check stays inline** (D11).
@@ -380,9 +380,9 @@ Key-file paths and type names only (Step 12): 19 references in 15 files at plan 
 
 | # | Decision | Why | Rejected alternative | Status |
 |---|---|---|---|---|
-| D1 | Application holds injected capability classes and no mediator; the endpoint stays the coordinator | the owner's knowledge-gateway shape (ADR-F192b); the plugin `cqrs-patterns` FastEndpoints form, merged locally in Step 1 | MediatR commands/queries | decided |
+| D1 | Application holds injected capability classes and no mediator; the endpoint stays the coordinator | the owner's shape from that service (ADR-F192b); the plugin `cqrs-patterns` FastEndpoints form, merged locally in Step 1 | MediatR commands/queries | decided |
 | D2 | `Fokus.API` keeps its `Persistence` reference; only the fat endpoints and the syncs get Application classes | the Settings/Auth endpoints load one row, and a pass-through class adds files, not clarity | route every load through Application | decided |
-| D3 | Calculators take the skill's vocabulary names; the two sync classes keep `…SyncService` | `domain-service` naming; knowledge-gateway keeps `…Service` for a class around another system | rename the sync classes | decided |
+| D3 | Calculators take the skill's vocabulary names; the two sync classes keep `…SyncService` | `domain-service` naming; that service keeps `…Service` for a class around another system | rename the sync classes | decided |
 | D4 | The clock is a calculator parameter; callers read UTC dates from `TimeProvider` | keeps Domain pure; the original code used UTC dates | inject `TimeProvider` into Domain | decided |
 | D5 | Behaviour is proven by an external golden harness | no new committed tests (owner); 4 of 18 classes plus 1 helper have tests | characterization tests in the repo | decided |
 | D6 | A helper variant merges only where byte-identical or provably equal; differing variants stay, named | a value-changing merge would hide in a large move | normalise every variant | decided |

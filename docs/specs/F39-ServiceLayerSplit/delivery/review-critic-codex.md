@@ -4,7 +4,7 @@ Round 1 — 2026-10-14 — plan — persisted by the architect session from the 
 
 ## Verdict: NO-GO
 
-Reviewed the live `F38-DotnetSkillAlignment` branch, the backlog, plugin and local skills, and the StoreAssistant reference. No files were modified. Builds, tests, and the proposed harness were not run because this review must leave every file unchanged.
+Reviewed the live `F38-DotnetSkillAlignment` branch, the backlog, plugin and local skills, and the reference service. No files were modified. Builds, tests, and the proposed harness were not run because this review must leave every file unchanged.
 
 Findings below refer to [plan.md](docs/specs/F39-ServiceLayerSplit/delivery/plan.md). Other Fokus paths are relative to `<repo-root>`.
 

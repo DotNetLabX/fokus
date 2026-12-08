@@ -37,7 +37,7 @@ Round: 1 · Depth: mechanism · Bar: mechanics · Ruler: seed `references/ruler.
 | Step 8 (reply ownership) | `*Query.cs` ×16; plugin and local `create-feature` `Mappings.md` | COVERED |
 | Steps 9–10 (loaders, sync) | `GetQaWorkloadEndpoint` (structure); `GetDeveloperDetailEndpoint` 1–75; sync services (heads, catches); `SyncSprintsEndpoint`; `DetectWorkflowStagesEndpoint` | PARTIAL |
 | Steps 11–12 (tests, docs) | `GlobalUsings`; root `CLAUDE.md`; service `CLAUDE.md`; `project-rules.md`; `docs/architecture/v1.md` (excerpts); KB path refs; `extract-feature-service` skill | COVERED |
-| Reference shape | knowledge-gateway StoreAssistant `CLAUDE.md`; ADR-F192b | COVERED |
+| Reference shape | another of the owner's .NET services, its `CLAUDE.md`; ADR-F192b | COVERED |
 | `GetDeveloperQuality`, `GetQaTrends`, `GetSprintSummary` endpoint bodies | — | NOT OPENED — sizes only; mapping and loading split inferred from `GetQaWorkload` |
 | `QaWorkloadService` body; 5 test file bodies | — | NOT OPENED — not needed for the findings |
 | `analytics-computation-service` skill body; `cqrs-patterns`; `csharp.md` beyond § Method Design; ADR-F192a | — | NOT OPENED — Step 12 rewrite and D1 citations not verified |
